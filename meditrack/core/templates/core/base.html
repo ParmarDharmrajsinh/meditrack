@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediTrack</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Config (optional – for colors/fonts) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1E40AF",
+                        light: "#F8FAFC",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-light min-h-screen">
+
+    <!-- NAVBAR -->
+    {% if request.user.is_authenticated and request.user.is_staff %}
+        {% include 'admin_navbar.html' %}
+    {% else %}
+        {% include 'navbar.html' %}
+    {% endif %}
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto mt-10 px-6">
+        {% block content %}
+        <!-- Child templates overwrite this -->
+        {% endblock %}
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="flex justify-center items-center h-screen bg-gray-100">
+    <div class="bg-white shadow-lg p-8 rounded w-96">
+        <h2 class="text-2xl font-bold text-center mb-4">Login</h2>
+
+        <!-- Show Django messages -->
+        {% if messages %}
+            {% for msg in messages %}
+                <p class="text-center mb-3 
+                   {% if msg.tags == 'error' %} text-red-500 
+                   {% elif msg.tags == 'success' %} text-green-500 {% endif %}">
+                    {{ msg }}
+                </p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <label class="block font-semibold">Email</label>
+            <input 
+                type="text" 
+                name="username" 
+                class="w-full border rounded px-3 py-2 mb-4"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label class="block font-semibold">Password</label>
+            <input 
+                type="password" 
+                name="password" 
+                class="w-full border rounded px-3 py-2 mb-4"
+                placeholder="Enter password" 
+                required
+            >
+
+            <button 
+                type="submit" 
+                class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+                Login
+            </button>
+        </form>
+
+        <p class="mt-4 text-center">
+            Don't have an account?
+            <a href="{% url 'register' %}" class="text-blue-600 font-semibold">Register</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+<title>MediTrack</title>
+<nav class="bg-gray-800 text-white p-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-6">
+            <a href="{% url 'admin_dashboard' %}" class="font-bold text-lg">Admin</a>
+            <a href="{% url 'admin_stores' %}" class="hover:underline">Manage Stores</a>
+            <a href="{% url 'upload_schedule' %}" class="hover:underline">Upload Schedule</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            {% if request.user.is_authenticated and request.user.is_staff %}
+                <span class="text-sm">Signed in as {{ request.user.first_name|default:request.user.username }}</span>
+                <a href="{% url 'admin_logout' %}" class="bg-red-600 px-3 py-1 rounded">Logout</a>
+            {% else %}
+                <a href="{% url 'admin_login' %}" class="bg-blue-600 px-3 py-1 rounded">Admin Login</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>

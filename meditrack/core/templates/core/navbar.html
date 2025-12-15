@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+<nav class="bg-blue-600 text-white p-4 flex items-center justify-between">
+    <div class="flex gap-6">
+        <span class="text-xl font-bold">MediTrack</span>
+    </div>
+
+    <div class="flex gap-4 items-center">
+        {% if request.user.is_authenticated %}
+            <span class="hidden sm:inline">
+                Hi, {{ request.user.first_name|default:request.user.username }}
+            </span>
+
+            <a href="{% url 'medicines' %}" class="hover:underline">Medicines</a>
+            <a href="{% url 'stores' %}" class="hover:underline">Stores</a>
+
+            <!-- ✅ ADMIN BUTTON -->
+            {% if request.user.is_staff %}
+                <a href="/adminapp/admin_dashboard/"
+                   class="px-3 py-1 bg-yellow-400 text-black rounded hover:bg-yellow-500">
+                    Admin
+                </a>
+            {% endif %}
+
+            <a href="{% url 'logout' %}"
+               class="px-3 py-1 bg-red-500 rounded hover:bg-red-600">
+                Logout
+            </a>
+
+        {% else %}
+            <a href="{% url 'home' %}" class="hover:underline">Home</a>
+            <a href="{% url 'about' %}" class="hover:underline">About</a>
+            <a href="{% url 'concat' %}" class="hover:underline">Contact</a>
+            <a href="{% url 'medicines' %}" class="hover:underline">Medicines</a>
+            <a href="{% url 'stores' %}" class="hover:underline">Stores</a>
+
+            <!-- ✅ ADMIN BUTTON (Login page) -->
+            <a href="{% url 'adminapp:login' %}"
+   class="px-3 py-1 bg-yellow-400 text-black rounded hover:bg-yellow-500">
+    Admin
+</a>
+
+            <a href="{% url 'login' %}"
+               class="px-3 py-1 bg-white text-blue-600 rounded">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}"
+               class="px-3 py-1 border border-white rounded">
+                Register
+            </a>
+        {% endif %}
+    </div>
+</nav>
+
+</body>
+</html>

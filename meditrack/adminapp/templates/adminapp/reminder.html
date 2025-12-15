@@ -1,0 +1,31 @@
+{% extends 'adminapp/base_admin.html' %}
+{% block content %}
+
+<h2 class="text-3xl font-bold text-gray-800 mb-6">Reminders</h2>
+
+<div class="bg-white shadow rounded-lg p-6">
+
+    <div class="mb-6">
+        <label class="block mb-2 font-semibold text-gray-700">Add New Reminder</label>
+        <input type="text" placeholder="Enter reminder note..."
+            class="border p-3 w-full rounded">
+        <button class="mt-3 bg-blue-600 text-white px-4 py-2 rounded">Save</button>
+    </div>
+
+    <ul class="space-y-4">
+
+        <li class="bg-gray-100 p-4 rounded flex justify-between shadow">
+            <span>Restock Diabetes medicine</span>
+            <button class="text-red-600 font-semibold">Delete</button>
+        </li>
+
+        <li class="bg-gray-100 p-4 rounded flex justify-between shadow">
+            <span>Check expiry dates this week</span>
+            <button class="text-red-600 font-semibold">Delete</button>
+        </li>
+
+    </ul>
+
+</div>
+
+{% endblock %}

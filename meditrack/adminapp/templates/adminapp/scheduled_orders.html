@@ -1,0 +1,40 @@
+{% extends 'adminapp/base_admin.html' %}
+{% block content %}
+
+<h2 class="text-3xl font-bold text-gray-800 mb-6">Scheduled Orders</h2>
+
+<div class="bg-white shadow rounded-lg p-6">
+
+    <table class="w-full">
+        <thead class="bg-gray-100 text-gray-700">
+            <tr>
+                <th class="p-3 text-left">Customer</th>
+                <th class="p-3 text-left">Medicine</th>
+                <th class="p-3 text-left">Quantity</th>
+                <th class="p-3 text-left">Delivery Date</th>
+                <th class="p-3 text-left">Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr class="border-b">
+                <td class="p-3">Ravi Patel</td>
+                <td class="p-3">Diabetes Tablets</td>
+                <td class="p-3">2 packs</td>
+                <td class="p-3">15 Dec 2025</td>
+                <td class="p-3 text-blue-600">Scheduled</td>
+            </tr>
+
+            <tr class="border-b">
+                <td class="p-3">Aarav Mehta</td>
+                <td class="p-3">Heart Medicine</td>
+                <td class="p-3">1 pack</td>
+                <td class="p-3">20 Dec 2025</td>
+                <td class="p-3 text-green-600">Delivered</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

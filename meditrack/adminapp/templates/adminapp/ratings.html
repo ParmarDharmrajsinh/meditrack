@@ -1,0 +1,60 @@
+{% extends 'adminapp/base_admin.html' %}
+{% block content %}
+
+<h2 class="text-3xl font-bold mb-6">⭐ User Ratings</h2>
+
+<form method="POST" class="bg-white p-6 rounded shadow mb-8">
+    {% csrf_token %}
+
+    <!-- Name -->
+    <input type="text"
+           name="name"
+           placeholder="Your Name"
+           class="w-full border p-2 mb-3 rounded"
+           required>
+
+    <!-- Stars -->
+    <select name="stars"
+            class="w-full border p-2 mb-3 rounded"
+            required>
+        <option value="">Select Rating</option>
+        <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+        <option value="4">⭐⭐⭐⭐ (4)</option>
+        <option value="3">⭐⭐⭐ (3)</option>
+        <option value="2">⭐⭐ (2)</option>
+        <option value="1">⭐ (1)</option>
+    </select>
+
+    <!-- Comment -->
+    <textarea name="comment"
+              placeholder="Write your feedback"
+              class="w-full border p-2 mb-3 rounded"
+              rows="4"
+              required></textarea>
+
+    <button type="submit"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded">
+        Submit Rating
+    </button>
+</form>
+
+<!-- SHOW RATINGS -->
+{% if ratings %}
+    {% for r in ratings %}
+        <div class="bg-white p-4 rounded shadow mb-3">
+            <div class="flex justify-between items-center">
+                <strong>{{ r.name }}</strong>
+                <span class="text-yellow-500 font-semibold">
+                    {{ r.stars }} ⭐
+                </span>
+            </div>
+            <p class="text-gray-600 mt-2">
+                {{ r.comment }}
+            </p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="text-center text-gray-500">No ratings yet.</p>
+{% endif %}
+
+{% endblock %}

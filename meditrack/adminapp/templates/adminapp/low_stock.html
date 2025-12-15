@@ -1,0 +1,75 @@
+{% extends 'adminapp/base_admin.html' %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto px-6">
+
+    <!-- Page Title -->
+    <h2 class="text-3xl font-bold text-gray-800 mb-8">
+        🧪 Low Stock Medicines
+    </h2>
+
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+
+        <table class="w-full text-left">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-6 py-4 text-gray-600 font-semibold">Medicine</th>
+                    <th class="px-6 py-4 text-gray-600 font-semibold">Dosage</th>
+                    <th class="px-6 py-4 text-gray-600 font-semibold">Stock</th>
+                    <th class="px-6 py-4 text-gray-600 font-semibold text-center">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for m in medicines %}
+                <tr class="border-b hover:bg-gray-50 transition">
+
+                    <!-- Medicine -->
+                    <td class="px-6 py-4 font-medium text-gray-800">
+                        {{ m.name }}
+                    </td>
+
+                    <!-- Dosage -->
+                    <td class="px-6 py-4 text-gray-700">
+                        {{ m.dosage }}
+                    </td>
+
+                    <!-- Stock -->
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 rounded-full text-sm font-bold
+                            {% if m.quantity <= 2 %}
+                                bg-red-100 text-red-700
+                            {% else %}
+                                bg-yellow-100 text-yellow-700
+                            {% endif %}
+                        ">
+                            {{ m.quantity }}
+                        </span>
+                    </td>
+
+                    <!-- Action -->
+                    <td class="px-6 py-4 text-center">
+                        <a href="{% url 'adminapp:restock' m.id %}"
+                           class="inline-flex items-center gap-2 bg-blue-600 text-white
+                                  px-5 py-2 rounded-lg font-semibold
+                                  hover:bg-blue-700 active:scale-95 transition">
+                            🔄 Restock
+                        </a>
+                    </td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-8 text-gray-500">
+                        ✅ All medicines are sufficiently stocked
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

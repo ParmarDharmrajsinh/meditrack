@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold text-blue-700 mb-6">Add Store</h1>
+
+<form method="POST" class="bg-white shadow p-6 rounded-lg max-w-lg">
+    {% csrf_token %}
+
+    <label class="block mb-2 font-semibold">Store Name</label>
+    <input type="text" name="name" class="w-full border px-3 py-2 rounded mb-4">
+
+    <label class="block mb-2 font-semibold">Location</label>
+    <input type="text" name="location" class="w-full border px-3 py-2 rounded mb-4">
+
+    <label class="block mb-2 font-semibold">Contact</label>
+    <input type="text" name="contact" class="w-full border px-3 py-2 rounded mb-4">
+
+    <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Save Store
+    </button>
+</form>
+
+{% endblock %}

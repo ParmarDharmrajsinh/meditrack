@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Store</title>
+</head>
+<body>
+    <h2>Edit Store</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{ store.name }}" required>
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>

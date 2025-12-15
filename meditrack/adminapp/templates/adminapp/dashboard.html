@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack Dashboard</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+    <!-- NAVBAR -->
+    <nav class="bg-blue-600 p-4 text-white flex justify-between items-center shadow-md">
+        <h1 class="text-2xl font-bold">MediTrack Admin</h1>
+        <div>
+            <a href="{% url 'adminapp:logout' %}" class="bg-red-500 px-4 py-2 rounded hover:bg-red-600">Logout</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="p-6">
+        <h1 class="text-3xl font-bold">MediTrack Dashboard</h1>
+        <p class="text-gray-600 mt-2">Welcome to your health management dashboard.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            <!-- Add dashboard cards here -->
+        </div>
+    </div>
+
+</body>
+</html>
+
+        <!-- CARD 2: Low Stock Alert -->
+        <div class="bg-white rounded-xl border border-gray-200 p-5 flex space-x-4 mb-5">
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#e74c3c" viewBox="0 0 24 24">
+                    <path d="M12 2l10 18h-20l10-18zm1 14v-4h-2v4h2zm0 4v-2h-2v2h2z"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold text-gray-900">Low Stock Alert</h3>
+                <p class="text-gray-600">Your stock of Aspirin is running low. Less than 3 days remaining.</p>
+            </div>
+        </div>
+
+        <!-- CARD 3: Nearby Chemist Shops -->
+        <div class="bg-white rounded-xl border border-gray-200 p-5 flex space-x-4 mb-5">
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#0984e3" viewBox="0 0 24 24">
+                    <path d="M12 2c-4.411 0-8 3.589-8 8 0 5.25 8 12 8 12s8-6.75 8-12c0-4.411-3.589-8-8-8zm0 10.5c-1.381 0-2.5-1.119-2.5-2.5s1.119-2.5 2.5-2.5 2.5 1.119 2.5 2.5-1.119 2.5-2.5 2.5z"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold text-gray-900">Nearby Chemist Shops</h3>
+                <p class="text-gray-600">Listing of nearby chemist shops to replenish your medicine stock.</p>
+            </div>
+        </div>
+
+        <!-- CARD 4: Doctor Appointment -->
+        <div class="bg-white rounded-xl border border-gray-200 p-5 flex space-x-4">
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#6c5ce7" viewBox="0 0 24 24">
+                    <path d="M19 4h-1v-2h-2v2h-8v-2h-2v2h-1c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2v-14c0-1.103-.897-2-2-2zm0 16h-14v-11h14v11z"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold text-gray-900">Doctor Appointment Scheduling</h3>
+                <p class="text-gray-600">View and book appointments based on clinic doctors' schedules.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

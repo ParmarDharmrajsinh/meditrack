@@ -1,0 +1,17 @@
+<nav class="bg-gray-800 text-white p-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-6">
+            <h3 class="font-bold text-lg">Admin</h3>
+            <a href="{% url 'stores' %}" class="hover:underline">Manage Stores</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            {% if request.user.is_authenticated and request.user.is_staff %}
+                <span class="text-sm">Signed in as {{ request.user.first_name|default:request.user.username }}</span>
+                <a href="{% url 'logout' %}" class="bg-red-600 px-3 py-1 rounded">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="bg-blue-600 px-3 py-1 rounded">Admin Login</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>

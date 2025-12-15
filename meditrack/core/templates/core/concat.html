@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact – MediTrack</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- NAVBAR -->
+    <nav class="bg-blue-600 p-4 text-white shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">MediTrack</h1>
+            <div class="space-x-4">
+                <a href="/" class="hover:text-gray-200">Home</a>
+                <a href="/about/" class="hover:text-gray-200">About</a>
+                <a href="/contact/" class="font-semibold underline">Contact</a>
+                <a href="/medicines/" class="hover:text-gray-200">Medicines</a>
+                <a href="/stores/" class="hover:text-gray-200">Stores</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="bg-blue-600 text-white py-16 text-center shadow-lg">
+        <h2 class="text-4xl font-bold">Contact Us</h2>
+        <p class="mt-3 text-lg opacity-90">We’re here to help you with anything regarding MediTrack</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container mx-auto py-12 px-6">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            <!-- LEFT SIDE: Contact Info -->
+            <div class="bg-white p-8 rounded-xl shadow-md">
+                <h3 class="text-3xl font-bold text-gray-800">Get in Touch</h3>
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    If you have any questions, need support, or want to give feedback, feel free to contact us.
+                    Our team is always ready to help you.
+                </p>
+
+                <div class="mt-6 space-y-4">
+
+                    <div class="flex items-center space-x-3">
+                        <span class="text-blue-600 text-xl">📞</span>
+                        <p class="text-gray-700">+91 8160408095</p>
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <span class="text-blue-600 text-xl">📧</span>
+                        <p class="text-gray-700">parmar@gmail.com</p>
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <span class="text-blue-600 text-xl">📍</span>
+                        <p class="text-gray-700">MediTrack HQ, rajkot Gujarat, India</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: Contact Form -->
+            <div class="bg-white p-8 rounded-xl shadow-md">
+                <h3 class="text-3xl font-bold text-gray-800">Send a Message</h3>
+
+                <form class="mt-6 space-y-4">
+
+                    <div>
+                        <label class="block text-gray-700 font-medium">Your Name</label>
+                        <input type="text" class="w-full p-3 border rounded-lg mt-1 focus:outline-none focus:ring focus:ring-blue-300" placeholder="Enter your name">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-medium">Email Address</label>
+                        <input type="email" class="w-full p-3 border rounded-lg mt-1 focus:outline-none focus:ring focus:ring-blue-300" placeholder="Enter your email">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-medium">Message</label>
+                        <textarea rows="4" class="w-full p-3 border rounded-lg mt-1 focus:outline-none focus:ring focus:ring-blue-300" placeholder="Write your message here"></textarea>
+                    </div>
+
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold">
+                        Send Message
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-white py-6 text-center">
+        <p>© 2025 MediTrack. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
